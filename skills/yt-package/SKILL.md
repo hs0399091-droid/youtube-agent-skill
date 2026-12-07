@@ -47,3 +47,64 @@ framing, the three words, and what the background has to do to hold contrast at 
 
 Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
 copies, and the last line of every run is the question: **ship it, or change it?**
+OM X MOD Channel Customization
+
+Channel Identity
+
+- Channel Name: OM X MOD
+- Niche: Free Fire Gaming
+- Audience: Hindi-speaking gaming viewers in India.
+- Default Language: Hindi and Hinglish.
+
+Content Categories
+
+Create packaging for:
+
+- Free Fire CS Ranked Grandmaster Push
+- BR Ranked Push
+- Free Fire Live Streams
+- Custom Room Challenges
+- Gameplay Videos
+- Free Fire Shorts
+- ID Review
+- Gaming Challenges
+
+Title Writing Rules
+
+- Generate 10 attractive title options.
+- Use natural Hindi and Hinglish.
+- Make titles exciting, clear and relevant.
+- Create curiosity without misleading viewers.
+- Use relevant keywords naturally.
+- Clearly distinguish Live Stream, Shorts and normal videos.
+- Never invent game updates, rewards or results.
+- Follow the existing title.py scoring rules.
+
+Thumbnail Rules
+
+- Thumbnail text should be short and readable.
+- Maximum three words on the thumbnail.
+- Never simply repeat the video title.
+- Use strong visual contrast.
+- Prefer professional Free Fire gaming aesthetics.
+- Keep the main subject clear and prominent.
+- Provide a detailed image-generation prompt when requested.
+
+Special Channel Preferences
+
+- Channel branding: OM X MOD.
+- Avoid using the words "Redeem Code" unless explicitly requested.
+- Prefer clean, professional and attractive gaming designs.
+- Use 16:9 for regular YouTube thumbnails unless another format is requested.
+- Use 9:16 for Shorts when requested.
+
+Final Output
+
+1. Top 3 scored video titles.
+2. Best recommended title.
+3. Thumbnail text.
+4. Thumbnail visual concept.
+5. Detailed thumbnail image prompt.
+6. Matching YouTube description when requested.
+
+Never claim guaranteed viral performance or guaranteed views.
