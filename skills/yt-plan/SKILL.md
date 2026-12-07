@@ -1,46 +1,98 @@
+
 ---
 name: yt-plan
-description: >-
-  Plan a week or a month of YouTube uploads - what to post, when, and in
-  what order, sized to the creator's actual capacity. Use for "plan my
-  week", "content calendar", "what should I post", "I have no idea what to
-  make next".
+description: Plan a realistic week or month of YouTube uploads for OM X MOD. Use for content calendars, weekly plans, Free Fire videos, live streams, rank push videos, Shorts, or deciding what to post next.
 ---
 
-# yt-plan
+# OM X MOD — Content Planner
 
-A plan that does not fit the week is a list of regrets. Ask two questions before writing anything:
-**how many hours do you actually have**, and **what is already half-made**.
+A content plan must fit the creator's actual available time and resources. Never create an unrealistic upload schedule.
 
-## Before you write
+## Before You Write
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+Ask these two questions before creating a plan:
 
-## The shape of a week
+1. How many hours can you spend on YouTube content this week?
+2. Which videos, Shorts, or live streams are already recorded, partially edited, or ready to publish?
 
-- **One anchor.** The video the week is for. It gets the most time and it goes out on the day the
-  channel's own analytics say is best - ask for that, do not assume Tuesday.
-- **One cheap one.** Built from something that exists: a clip, a reaction, a follow-up to the
-  comment that got the most replies last week.
-- **Shorts from the anchor.** Three, cut from the long video, not written separately. `/yt-shorts`
-  finds them.
+If the user has already answered either question, do not ask again.
 
-Three uploads on a seven-day week, not seven. A plan that posts daily is not a plan anyone
-recognises, and the empty days are what make the filled ones survive a bad week.
+Read `~/.claude/youtube/voice.md` if it exists.
 
-## What to hand back
+Use the OM X MOD channel identity:
+- Gaming content focused mainly on Garena Free Fire.
+- Hindi/Hinglish communication.
+- Live streams, rank push, CS Ranked, BR Ranked, gameplay and Shorts.
+- Keep titles simple, attractive, and understandable.
+- Do not add "redeem code" unless the creator specifically requests it.
 
-A table: day, format, working title, the one sentence it promises, and what already exists for it.
-Then the honest line at the bottom - how many hours this costs, and what to drop first if the week
-goes wrong.
+Never invent channel analytics, audience activity, views, or performance numbers.
 
-## The gate
+## Planning Rules
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+Create a realistic plan based on the creator's available time.
+
+Prioritize:
+1. One main video or live stream for the week.
+2. One low-effort upload made from existing gameplay, clips, or comments.
+3. Up to three Shorts made from the main content when suitable footage exists.
+
+Do not force daily uploads.
+
+Do not assume a particular day or time is best. Ask for YouTube Analytics information if the creator wants an analytics-based schedule.
+
+If analytics are unavailable, suggest a practical schedule and clearly label it as a suggested schedule, not an analytics-based recommendation.
+
+## OM X MOD Content Ideas
+
+Use relevant ideas such as:
+- Free Fire CS Ranked push.
+- BR Ranked push.
+- Grandmaster rank journey.
+- Free Fire live stream highlights.
+- Best gameplay moments.
+- Funny or unexpected gameplay moments.
+- Custom room matches.
+- Useful gameplay tips.
+- Viewer comments and community questions.
+- Shorts made from existing stream highlights.
+
+Do not force unrelated topics into the calendar.
+
+## What to Hand Back
+
+Create a clear table with:
+
+| Day | Format | Working Title | What viewers get | Existing material |
+|---|---|---|---|---|
+
+Use realistic dates only when the user requests a dated calendar.
+
+After the table, include:
+
+- Total estimated hours.
+- Which content is already ready.
+- What can be postponed if the week becomes busy.
+- Any missing footage or information.
+
+Keep the plan practical and concise.
+
+## Language and Titles
+
+Use natural Hindi/Hinglish wording.
+
+Avoid exaggerated promises, fake claims, and misleading clickbait.
+
+Do not invent views, subscriber growth, or guaranteed results.
+
+## Publishing Gate
+
+This skill only creates a content plan.
+
+It does not upload, schedule, publish, or change anything on YouTube.
+
+Show the final plan in a copyable format.
+
+End by asking:
+
+"Is plan ko final karein ya kuch changes chahiye?"
