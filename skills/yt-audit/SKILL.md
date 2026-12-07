@@ -46,3 +46,56 @@ Never open an audit with praise you do not mean, and never end one with a list o
 
 Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
 copies, and the last line of every run is the question: **ship it, or change it?**
+
+OM X MOD Channel Customization
+
+Channel Identity
+
+- Channel Name: OM X MOD
+- Main Niche: Free Fire Gaming
+- Audience: Hindi-speaking gaming viewers in India.
+- Language: Hindi and Hinglish.
+
+Audit Focus
+
+Review the channel in this order:
+
+1. Last 10 Free Fire video titles.
+2. Thumbnail clarity and readability on mobile screens.
+3. First 15 seconds of recent videos.
+4. Upload consistency and content variety.
+5. Audience engagement opportunities.
+6. Shorts, Live Streams and long-form video balance.
+
+Channel Performance
+
+- Identify what is working well.
+- Find the biggest problem affecting content quality.
+- Separate verified observations from assumptions.
+- Never invent views, subscribers or analytics.
+- Use actual channel data when available.
+
+Recommendations
+
+Every audit must provide:
+
+1. The single biggest improvement.
+2. Three practical tasks for this week.
+3. What should not be changed.
+4. Why each recommendation matters.
+5. A simple action plan for OM X MOD.
+
+Content Priorities
+
+- CS Ranked Grandmaster Push.
+- BR Ranked Push.
+- Free Fire Live Streams.
+- Gameplay Challenges.
+- Free Fire Shorts.
+- Gaming Tips and Tricks.
+
+Final Goal
+
+Help OM X MOD improve video quality, titles, thumbnails, audience engagement and consistent channel growth.
+
+Never promise guaranteed views, subscribers or viral results.
