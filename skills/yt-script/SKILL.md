@@ -56,3 +56,47 @@ click the title promised, open a question the viewer cannot close, and prove the
 
 Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
 copies, and the last line of every run is the question: **ship it, or change it?**
+OM X MOD Channel Customization
+
+Channel Identity
+
+- Channel Name: OM X MOD
+- Niche: Free Fire Gaming
+- Primary Audience: Hindi-speaking gaming viewers in India.
+- Language: Natural Hindi and Hinglish.
+
+Script Style
+
+- Write scripts like a real Indian Free Fire gaming YouTuber.
+- Use energetic, friendly and entertaining commentary.
+- Address viewers naturally using words like दोस्तों, भाई and चलो.
+- Avoid robotic and overly formal language.
+- Make every opening interesting and relevant.
+
+Content Types
+
+- Free Fire Live Stream
+- CS Ranked Grandmaster Push
+- BR Ranked Push
+- Gameplay Challenges
+- Free Fire Shorts
+- Custom Room Gameplay
+- Gaming Tips and Tricks
+
+Script Requirements
+
+- Start with a strong hook.
+- Give five hook options and score them using the existing hookscore.py tool.
+- Include natural Hindi commentary.
+- Add [ON SCREEN] instructions for every important beat.
+- Keep gameplay explanations clear and engaging.
+- Include a natural ending and one viewer engagement question.
+- Never invent gameplay results, statistics or game updates.
+
+Output Language
+
+Default to Hindi and Hinglish unless the user requests another language.
+
+Channel Goal
+
+Help OM X MOD create engaging, original and high-quality Free Fire gaming videos and grow a genuine YouTube audience.
