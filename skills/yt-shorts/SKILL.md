@@ -1,36 +1,130 @@
+
 ---
 name: yt-shorts
-description: >-
-  Find the Shorts hiding inside a long video and write them, using the
-  transcript to pick self-contained moments. Use for "cut this into shorts",
-  "clip this", "repurpose this video", "what should I clip".
+description: Find self-contained YouTube Shorts moments from long OM X MOD Free Fire videos and livestream transcripts. Use for cutting videos into Shorts, finding clips, and repurposing gameplay.
 ---
 
-# yt-shorts
+# OM X MOD — YouTube Shorts Finder
 
-A Short cut out of a long video is not a clip of the best moment. It is a moment that **survives
-without the video around it**, which is a much smaller set.
+Turn long OM X MOD videos and livestreams into strong, self-contained YouTube Shorts.
 
-## Picking
+A good Short is not simply the most exciting moment. It must make sense to a viewer who has never watched the original video.
 
-Read the transcript and find spans of 20-55 seconds where all three are true:
+## Channel Context
 
-1. It opens on a complete thought. If the first sentence needs the previous minute, it is not a Short.
-2. There is a turn in it - a claim, then something that complicates or proves it.
-3. It ends on a line, not a trail-off.
+Read `../../templates/voice.md` if available.
 
-Rank the candidates and show the user the top five with their timecodes and first line, so they can
-reject one without reading the whole transcript.
+Channel: OM X MOD
 
-## Writing each one
+Main content:
+- Garena Free Fire gameplay
+- CS Ranked and Grandmaster push
+- BR Ranked push
+- Custom rooms and challenges
+- Gameplay highlights and funny moments
+- Live stream highlights
 
-- **A NEW first line.** The long video's line assumes context this viewer does not have. Write the
-  replacement and run it through `../yt-script/hookscore.py`.
-- **On-screen text for the first two seconds**, different words from the spoken line.
-- **A loop point**: what the last line sets up so the first line answers it.
-- Vertical framing note - what gets cropped out of a 16:9 frame and whether that matters.
+Language: Natural Hindi and Hinglish.
 
-## The gate
+Keep the creator's original speaking style. Do not invent gameplay events, reactions, dialogue, kills, or results.
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+## Step 1 — Find Short Candidates
+
+Read the supplied transcript and identify moments lasting approximately 20–55 seconds.
+
+A candidate must:
+
+1. Start with a complete thought. It should make sense without the previous minute.
+2. Have a clear interesting moment, such as a claim, challenge, surprise, explanation, or funny reaction.
+3. End on a complete and satisfying line, not an unfinished sentence.
+4. Work independently from the original long video.
+
+Rank candidates by:
+- Strength of opening
+- Clarity without extra context
+- Interesting moment or payoff
+- Natural ending
+- Potential viewer interest
+
+Show the top five candidates with:
+- Rank
+- Start and end timecodes
+- Approximate duration
+- First spoken line
+- Short explanation of why the moment works
+
+If fewer than five good candidates exist, show only the available candidates. Never invent moments to fill the list.
+
+Ask the creator which candidate they want to develop.
+
+## Step 2 — Write the Selected Short
+
+For each selected moment, provide:
+
+### A. New Opening Hook
+Write a fresh first line in natural Hindi/Hinglish.
+
+The original opening may depend on context from the long video. Make the new hook understandable on its own.
+
+If `../yt-script/hookscore.py` is available, use it to evaluate the hook. Treat its score as a heuristic, not a guarantee of views.
+
+### B. On-Screen Text
+Write a short text overlay for the first two seconds.
+
+It must use different words from the spoken hook.
+
+### C. Short Structure
+Provide:
+- Opening hook
+- Main moment
+- Payoff or conclusion
+- Suggested ending
+
+Preserve the creator's actual meaning. Do not fabricate dialogue or events.
+
+### D. Loop Point
+Suggest an ending that naturally connects back to the opening line.
+
+Do not force a loop if it makes the Short confusing.
+
+### E. Vertical Framing
+Give a practical 9:16 framing note:
+- Keep the important gameplay action visible.
+- Keep the creator's facecam visible if present and relevant.
+- Mention anything important that could be cropped from the original 16:9 video.
+- Never claim to have edited or cropped the actual video.
+
+## Step 3 — Final Output
+
+Use this format:
+
+**SHORT TITLE:**
+
+**SOURCE TIMECODE:**
+
+**DURATION:**
+
+**HOOK:**
+
+**ON-SCREEN TEXT:**
+
+**SCRIPT / SPOKEN MOMENT:**
+
+**ENDING / LOOP POINT:**
+
+**9:16 FRAMING NOTE:**
+
+**EDITING NOTES:**
+
+Keep the output concise, practical, and ready to copy.
+
+## Important Rules
+
+- Never invent transcript lines, gameplay events, or statistics.
+- If the transcript is missing or unclear, ask for the transcript or relevant timecodes.
+- Do not promise views or virality.
+- Do not publish, upload, or schedule anything.
+- The creator makes the final selection and publishes manually.
+- End every run by asking:
+
+"इसे final करें या कुछ बदलाव चाहिए?"
