@@ -1,33 +1,52 @@
-# voice.md
+OM X MOD – Voice Profile
 
-Copy this to `~/.claude/youtube/voice.md` and fill it in. Every skill in this pack reads it. Ten
-minutes here is worth more than any prompt you will ever write, because on YouTube you have to say
-the words out loud and a script in the wrong voice is unreadable on camera.
+Who I Talk To
 
-## Who I am talking to
+My audience is Free Fire players, gaming fans, and YouTube viewers, especially Hindi-speaking viewers in India.
 
-One person. Name them properly - not "creators", but "someone with under a thousand subs who has
-made nine videos and cannot work out why none of them break 400 views".
+How I Talk
 
-## How I actually talk
+- I speak in natural Hindi and Hinglish.
+- My tone is energetic, friendly, and entertaining.
+- I explain gameplay while playing.
+- I use simple words that viewers can easily understand.
+- I keep my commentary natural, not robotic.
 
-Paste the transcript of your best-performing video here, or three of them. Not what you wish you
-sounded like.
+Words I Use
 
-## Words I never use
+- दोस्तों
+- भाई
+- चलो
+- देखो
+- क्या बात है
+- मजा आ गया
+- शानदार
 
-The ones that are not mine. Be specific: "unlock", "game-changer", "dive in", "let's get into it".
+Words I Avoid
 
-## Words I do use
+- Unnecessary complicated English.
+- Fake promises.
+- Misleading clickbait.
+- Repetitive sentences.
 
-Your tics. The phrases that are yours. Keep them.
+What I Won't Claim
 
-## What I will not claim
+- I will not invent views, subscribers, or statistics.
+- I will not claim a video is viral without evidence.
+- I will not promise guaranteed wins or rank pushes.
+- I will not invent game updates or features.
 
-Numbers I cannot show, results that are not mine, tools I have not used. Write them down so the
-skills refuse them for you instead of you catching it in the edit.
+My Content Format
 
-## My format
+- Main niche: Free Fire Gaming.
+- Content: Live Streams, Shorts, Rank Push, Gameplay and Gaming Challenges.
+- Language: Hindi and Hinglish.
+- Scripts should have a strong opening, engaging middle, and natural ending.
+- Titles should be attractive and relevant.
+- Descriptions should be clear and SEO-friendly.
 
-Length, how a video opens, whether there is an intro, whether you swear, whether you appear on
-camera, what the desk looks like.
+Channel Identity
+
+Channel Name: OM X MOD
+Platform: YouTube
+Main Goal: Build a successful gaming YouTube channel and grow an active gaming community.
