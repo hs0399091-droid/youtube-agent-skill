@@ -1,86 +1,352 @@
+
 #!/usr/bin/env python3
-"""deadair.py - an edit decision list from a timestamped transcript.
-
-    python3 deadair.py transcript.srt            # or .vtt, or whisper .json
-    python3 deadair.py transcript.srt --floor 0.35 --json
-
-Finds three things and prints the cuts as a list you can act on, newest problem first:
-  DEAD    gaps between spoken cues longer than the floor
-  FILLER  cues that are only filler ("um", "so yeah", "basically")
-  REPEAT  a sentence restarted - the second take of the same opening
-
-WHAT IT DOES NOT DO. It does not cut the file. It prints an EDL, the total it would remove, and the
-runtime you would land on, and you apply it in whatever editor you use. Nothing here touches media.
 """
-import json, os, re, sys
+deadair.py
 
-FILLER_ONLY = re.compile(r"^[\s,.-]*((um+|uh+|er+|ah+|so|okay|ok|right|yeah|like|anyway|basically|"
-                         r"actually|you know|i mean|let me see|hold on)[\s,.-]*)+$", re.I)
+Creates conservative edit suggestions from an SRT, VTT, or Whisper JSON
+transcript. It does not edit video or audio files.
 
-def parse_ts(s):
-    s = s.strip().replace(",", ".")
-    p = s.split(":")
-    return int(p[0]) * 3600 + int(p[1]) * 60 + float(p[2]) if len(p) == 3 else int(p[0]) * 60 + float(p[1])
+Usage:
+    python deadair.py transcript.srt
+    python deadair.py transcript.vtt --floor 0.35
+    python deadair.py transcript.json --json
+"""
 
-def load(path):
-    raw = open(path, encoding="utf-8", errors="replace").read()
-    if path.endswith(".json"):
-        d = json.loads(raw)
-        segs = d.get("segments", d if isinstance(d, list) else [])
-        return [(float(s["start"]), float(s["end"]), (s.get("text") or "").strip()) for s in segs]
-    cues, cur = [], None
-    for line in raw.splitlines():
-        m = re.match(r"\s*(\d[\d:.,]+)\s*-->\s*(\d[\d:.,]+)", line)
-        if m:
-            cur = [parse_ts(m.group(1)), parse_ts(m.group(2)), []]
-            cues.append(cur)
-        elif cur is not None and line.strip() and not line.strip().isdigit():
-            cur[2].append(line.strip())
-    return [(a, b, " ".join(t)) for a, b, t in cues if t]
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
 
-def norm(t): return re.sub(r"[^a-z ]", "", t.lower()).split()
+
+# Only clearly non-semantic filler sounds are included.
+FILLERS = {
+    "um", "umm", "uh", "uhh", "erm", "er",
+    "hmm", "hmmm", "अं", "उम्म"
+}
+
+TIMESTAMP_RE = re.compile(
+    r"(?P<start>\d{2}:\d{2}:\d{2}[,.]\d{3})"
+    r"\s*-->\s*"
+    r"(?P<end>\d{2}:\d{2}:\d{2}[,.]\d{3})"
+)
+
+
+def timestamp_to_seconds(value):
+    """Convert HH:MM:SS,mmm or HH:MM:SS.mmm into seconds."""
+    value = value.replace(",", ".")
+    hours, minutes, seconds = value.split(":")
+    return (
+        int(hours) * 3600
+        + int(minutes) * 60
+        + float(seconds)
+    )
+
+
+def clean_text(text):
+    """Remove common subtitle formatting and normalize whitespace."""
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\{\\.*?\}", " ", text)
+    text = re.sub(r"\[[^\]]*\]", " ", text)
+    text = re.sub(r"\([^)]*\)", " ", text)
+    text = re.sub(r"\s+", " ", text)
+    return text.strip()
+
+
+def normalize_words(text):
+    """
+    Keep Unicode letters and numbers, including Hindi characters.
+    This is text matching, not language understanding.
+    """
+    words = []
+    current = []
+
+    for char in text.casefold():
+        if char.isalnum():
+            current.append(char)
+        elif current:
+            words.append("".join(current))
+            current = []
+
+    if current:
+        words.append("".join(current))
+
+    return words
+
+
+def parse_srt_vtt(content):
+    """Read subtitle cues from SRT or VTT text."""
+    lines = content.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    segments = []
+    i = 0
+
+    while i < len(lines):
+        match = TIMESTAMP_RE.search(lines[i])
+
+        if not match:
+            i += 1
+            continue
+
+        start = timestamp_to_seconds(match.group("start"))
+        end = timestamp_to_seconds(match.group("end"))
+        i += 1
+
+        text_lines = []
+        while i < len(lines) and not TIMESTAMP_RE.search(lines[i]):
+            line = lines[i].strip()
+            if line and line.upper() != "WEBVTT":
+                text_lines.append(line)
+            i += 1
+
+        text = clean_text(" ".join(text_lines))
+
+        if end > start and text:
+            segments.append({
+                "start": start,
+                "end": end,
+                "text": text
+            })
+
+    return segments
+
+
+def parse_whisper_json(content):
+    """Read common Whisper JSON segment formats."""
+    data = json.loads(content)
+
+    if isinstance(data, list):
+        raw_segments = data
+    elif isinstance(data, dict):
+        raw_segments = data.get("segments", [])
+    else:
+        raise ValueError("Unsupported Whisper JSON format.")
+
+    if not isinstance(raw_segments, list):
+        raise ValueError("JSON 'segments' must be a list.")
+
+    segments = []
+
+    for item in raw_segments:
+        if not isinstance(item, dict):
+            continue
+
+        try:
+            start = float(item["start"])
+            end = float(item["end"])
+            text = clean_text(str(item.get("text", "")))
+        except (KeyError, TypeError, ValueError):
+            continue
+
+        if start >= 0 and end > start and text:
+            segments.append({
+                "start": start,
+                "end": end,
+                "text": text
+            })
+
+    return segments
+
+
+def load_segments(path):
+    """Load SRT, VTT, or JSON based on file extension."""
+    suffix = path.suffix.lower()
+    content = path.read_text(encoding="utf-8-sig")
+
+    if suffix == ".json":
+        return parse_whisper_json(content)
+
+    if suffix in {".srt", ".vtt"}:
+        return parse_srt_vtt(content)
+
+    raise ValueError("Use an .srt, .vtt, or .json transcript file.")
+
+
+def find_filler_suggestions(segments):
+    suggestions = []
+
+    for segment in segments:
+        words = normalize_words(segment["text"])
+
+        if words and all(word in FILLERS for word in words):
+            suggestions.append({
+                "kind": "FILLER",
+                "start": round(segment["start"], 3),
+                "end": round(segment["end"], 3),
+                "text": segment["text"],
+                "reason": "Possible filler-only subtitle cue; review before editing."
+            })
+
+    return suggestions
+
+
+def find_dead_air_suggestions(segments, floor):
+    suggestions = []
+
+    ordered = sorted(segments, key=lambda item: item["start"])
+
+    for current, following in zip(ordered, ordered[1:]):
+        gap = following["start"] - current["end"]
+
+        if gap >= floor:
+            # Keep a small amount of breathing room around speech.
+            start = current["end"] + min(0.15, gap / 4)
+            end = following["start"] - min(0.15, gap / 4)
+
+            if end > start:
+                suggestions.append({
+                    "kind": "DEAD_AIR",
+                    "start": round(start, 3),
+                    "end": round(end, 3),
+                    "text": "",
+                    "reason": f"Speech gap of {gap:.2f} seconds; review before cutting."
+                })
+
+    return suggestions
+
+
+def find_repeat_suggestions(segments):
+    """
+    Flag possible repeated openings for manual review.
+    Never treat this text match as proof that a cut is needed.
+    """
+    suggestions = []
+    ordered = sorted(segments, key=lambda item: item["start"])
+
+    for previous, current in zip(ordered, ordered[1:]):
+        previous_words = normalize_words(previous["text"])
+        current_words = normalize_words(current["text"])
+
+        if len(previous_words) < 4 or len(current_words) < 4:
+            continue
+
+        previous_start = previous_words[:5]
+        current_start = current_words[:5]
+
+        if previous_start == current_start:
+            suggestions.append({
+                "kind": "REPEAT_REVIEW",
+                "start": round(current["start"], 3),
+                "end": round(current["end"], 3),
+                "text": current["text"],
+                "reason": "Possible repeated sentence opening; check the video manually."
+            })
+
+    return suggestions
+
+
+def merge_intervals(suggestions):
+    """Merge overlapping suggestion intervals for duration calculation."""
+    intervals = []
+
+    for item in suggestions:
+        start = item["start"]
+        end = item["end"]
+
+        if end > start:
+            intervals.append((start, end))
+
+    intervals.sort()
+    merged = []
+
+    for start, end in intervals:
+        if not merged or start > merged[-1][1]:
+            merged.append([start, end])
+        else:
+            merged[-1][1] = max(merged[-1][1], end)
+
+    return merged
+
+
+def build_report(segments, floor):
+    suggestions = []
+    suggestions.extend(find_filler_suggestions(segments))
+    suggestions.extend(find_dead_air_suggestions(segments, floor))
+    suggestions.extend(find_repeat_suggestions(segments))
+
+    suggestions.sort(key=lambda item: (item["start"], item["kind"]))
+
+    intervals = merge_intervals(suggestions)
+    total_suggested = sum(end - start for start, end in intervals)
+
+    last_end = max((item["end"] for item in segments), default=0)
+    total_suggested = min(total_suggested, last_end)
+
+    return {
+        "segment_count": len(segments),
+        "suggestion_count": len(suggestions),
+        "estimated_review_seconds": round(total_suggested, 3),
+        "suggestions": suggestions,
+        "note": (
+            "Suggestions are not automatic edits. Review the original "
+            "video before removing anything."
+        )
+    }
+
 
 def main():
-    a = sys.argv[1:]
-    as_json = "--json" in a; a = [x for x in a if x != "--json"]
-    floor = float(a[a.index("--floor") + 1]) if "--floor" in a else 0.45
-    a = [x for x in a if not x.startswith("--") and not re.match(r"^[\d.]+$", x)]
-    if not a or not os.path.exists(a[0]): print(__doc__); sys.exit(1)
-    cues = load(a[0])
-    if not cues: print("no cues found - is this an srt, vtt or whisper json?"); sys.exit(1)
-    dur = cues[-1][1]
-    cuts = []
-    for i, (s, e, t) in enumerate(cues):
-        if FILLER_ONLY.match(t):
-            cuts.append({"kind": "FILLER", "start": s, "end": e, "why": t.strip()[:48]})
-        if i:
-            gap = s - cues[i - 1][1]
-            if gap > floor:
-                keep = floor / 2
-                cuts.append({"kind": "DEAD", "start": round(cues[i - 1][1] + keep, 3),
-                             "end": round(s - keep, 3), "why": f"{gap:.2f}s gap"})
-        # A restart is compared against the last cue that was actually SPEECH. Comparing against
-        # the literal previous cue misses every retake with an "um" between the two attempts, which
-        # is most of them.
-        if t.strip() and not FILLER_ONLY.match(t):
-            j = i - 1
-            while j >= 0 and (FILLER_ONLY.match(cues[j][2]) or not cues[j][2].strip()): j -= 1
-            if j >= 0:
-                a1, b1 = norm(cues[j][2])[:5], norm(t)[:5]
-                if len(a1) >= 3 and a1 == b1:
-                    cuts.append({"kind": "REPEAT", "start": cues[j][0], "end": cues[j][1],
-                                 "why": f'restart of "{" ".join(a1)}"'})
-    cuts = [c for c in cuts if c["end"] > c["start"]]
-    cuts.sort(key=lambda c: c["start"])
-    removed = sum(c["end"] - c["start"] for c in cuts)
-    if as_json:
-        print(json.dumps({"source": a[0], "duration": dur, "cuts": cuts,
-                          "removed": round(removed, 3), "out": round(dur - removed, 3)}, indent=1)); return
-    print(f"\n  {a[0]}   {dur:.2f}s in, {len(cues)} cues, dead-air floor {floor}s\n")
-    for c in cuts:
-        print(f"    {c['kind']:<7} {c['start']:8.2f} -> {c['end']:8.2f}   {c['end']-c['start']:5.2f}s   {c['why']}")
-    print(f"\n  {len(cuts)} cuts, {removed:.2f}s removed, {dur - removed:.2f}s out "
-          f"({removed / dur * 100:.1f}% shorter)\n")
+    parser = argparse.ArgumentParser(
+        description="Find possible dead air, filler cues, and repeated openings."
+    )
+    parser.add_argument("file", help="Path to .srt, .vtt, or .json transcript")
+    parser.add_argument(
+        "--floor",
+        type=float,
+        default=0.45,
+        help="Minimum speech gap in seconds to flag (default: 0.45)"
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Print the report as JSON"
+    )
+
+    args = parser.parse_args()
+
+    if args.floor < 0:
+        parser.error("--floor cannot be negative")
+
+    path = Path(args.file)
+
+    if not path.is_file():
+        parser.error(f"File not found: {path}")
+
+    try:
+        segments = load_segments(path)
+
+        if not segments:
+            raise ValueError("No valid transcript segments were found.")
+
+        report = build_report(segments, args.floor)
+
+    except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
+
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0
+
+    print(f"Transcript segments: {report['segment_count']}")
+    print(f"Suggestions: {report['suggestion_count']}")
+    print(
+        "Estimated suggested time: "
+        f"{report['estimated_review_seconds']:.2f} seconds"
+    )
+    print()
+
+    for item in report["suggestions"]:
+        print(
+            f"[{item['kind']}] "
+            f"{item['start']:.2f}s - {item['end']:.2f}s"
+        )
+        if item["text"]:
+            print(f"  Text: {item['text']}")
+        print(f"  Note: {item['reason']}")
+        print()
+
+    print(report["note"])
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
