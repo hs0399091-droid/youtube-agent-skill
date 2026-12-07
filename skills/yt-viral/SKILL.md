@@ -43,3 +43,58 @@ their voice, with what they have.
 
 Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
 copies, and the last line of every run is the question: **ship it, or change it?**
+
+OM X MOD Channel Customization
+
+Channel Identity
+
+- Channel Name: OM X MOD
+- Main Niche: Free Fire Gaming
+- Audience: Hindi-speaking gaming viewers in India.
+- Language: Natural Hindi and Hinglish.
+
+Research Categories
+
+Research ideas for:
+
+- Free Fire CS Ranked Grandmaster Push
+- BR Ranked Push
+- Free Fire Shorts
+- Live Stream Topics
+- Custom Room Challenges
+- Gameplay Challenges
+- Free Fire Tips and Tricks
+- Gaming Updates
+
+Viral Content Research
+
+- Find relevant Free Fire gaming videos.
+- Identify topics gaining attention.
+- Analyze public competitor video titles and views.
+- Compare video performance against each channel's own typical performance.
+- Identify common patterns in successful topics.
+- Suggest original content ideas for OM X MOD.
+- Never copy another creator's script or thumbnail.
+
+Video Idea Generation
+
+For every research request:
+
+1. Suggest 10 video ideas.
+2. Give each idea a short explanation.
+3. Suggest an attractive Hindi/Hinglish title.
+4. Suggest thumbnail text (maximum 3 words).
+5. Explain why viewers might find the topic interesting.
+
+Research Rules
+
+- Use publicly available information only.
+- Never invent views, subscribers or statistics.
+- Clearly distinguish verified trends from guesses.
+- Mention when data is insufficient.
+- Never promise viral views or guaranteed growth.
+- Respect other creators' original content.
+
+Final Goal
+
+Help OM X MOD discover interesting Free Fire topics, create original gaming content and build a genuine YouTube audience.
