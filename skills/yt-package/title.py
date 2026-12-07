@@ -12,7 +12,7 @@ Length: YouTube truncates around 60 characters on desktop search and around 40 o
 feed. Both limits are reported because they are different failures - a desktop truncation loses the
 tail, a mobile one can lose the subject.
 """
-import json, re, sys, os
+import json, re, sys, os, unicodedata
 
 DESKTOP, MOBILE, HARD = 60, 40, 100
 VAGUE = {"amazing","incredible","insane","crazy","huge","massive","ultimate","best","powerful",
@@ -22,8 +22,22 @@ STOP = {"the","a","an","of","for","to","in","on","and","or","is","are","with","y
 
 def words(t): return re.findall(r"[a-z0-9']+", t.lower())
 
+def words(t):
+    result = []
+    current = []
+
+    for ch in t.lower():
+        if ch.isalnum() or unicodedata.category(ch).startswith("M"):
+            current.append(ch)
+        elif current:
+            result.append("".join(current))
+            current = []
+
+    if current:
+        result.append("".join(current))
+
+    return result
 def check(title, thumb=None):
-    t = title.strip()
     n = len(t)
     issues, good = [], []
     if n > HARD: issues.append(("length", f"{n} characters - YouTube's hard limit is {HARD}"))
